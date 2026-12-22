@@ -1,0 +1,888 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickResize — Free Photo & Signature Resizer for Kerala PSC, UPSC, SSC & Passport</title>
+  <meta name="description" content="100% private, browser-based image and signature resizer for Indian exam forms. Resize photos to exact pixels and KB limits for Kerala PSC, UPSC, SSC, NEET, and Passport without uploading." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle checkerboard background for transparent PNG previews */
+    .checkerboard {
+      background-image: 
+        linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    /* Smooth accordion transition */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary svg {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">Quick<span class="text-indigo-600">Resize</span></span>
+        </a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          100% Private • Processed in Browser
+        </span>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#resizer-tool" class="hover:text-indigo-600 transition-colors">Resizer Tool</a>
+        <a href="#presets-table" class="hover:text-indigo-600 transition-colors">Presets</a>
+        <a href="#how-to-use" class="hover:text-indigo-600 transition-colors">How to Use</a>
+        <a href="#faq" class="hover:text-indigo-600 transition-colors">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12">
+
+    <!-- Main Interactive Resizer Tool -->
+    <section id="resizer-tool" class="scroll-mt-24 space-y-6">
+      <!-- Intro Heading -->
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <div class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold mb-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          100% Private • Processed in Browser
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          Exam Photo & Signature Resizer
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600">
+          Resize to exact pixels & KB limits for Kerala PSC, UPSC, SSC, NEET & Passport. Your images never leave your device.
+        </p>
+      </div>
+
+      <!-- Notification Toast / Inline Alert (replaces alert()) -->
+      <div id="status-banner" class="hidden max-w-4xl mx-auto rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+        <span id="status-text"></span>
+        <button id="status-close" type="button" class="text-current opacity-70 hover:opacity-100 p-1 rounded-lg">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tool Container Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        
+        <!-- Step 1: Preset Chips Bar -->
+        <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50/70">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Choose Quick Preset</span>
+            <span id="active-preset-label" class="text-xs font-semibold text-indigo-600">Active: Kerala PSC Photo (150×200 px, ≤ 30 KB)</span>
+          </div>
+          <div id="preset-buttons" class="flex flex-wrap gap-2">
+            <button type="button" data-preset="kerala-psc-photo" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm">
+              Kerala PSC Photo
+              <span class="hidden sm:inline font-normal opacity-90">(150×200, 30KB)</span>
+            </button>
+            <button type="button" data-preset="kerala-psc-sign" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+              Kerala PSC Signature
+              <span class="hidden sm:inline font-normal text-slate-500">(150×100, 30KB)</span>
+            </button>
+            <button type="button" data-preset="upsc-ssc-photo" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+              UPSC / SSC Photo
+              <span class="hidden sm:inline font-normal text-slate-500">(350×450, 50KB)</span>
+            </button>
+            <button type="button" data-preset="upsc-ssc-sign" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+              UPSC / SSC Signature
+              <span class="hidden sm:inline font-normal text-slate-500">(300×150, 20KB)</span>
+            </button>
+            <button type="button" data-preset="passport-photo" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+              Passport Photo
+              <span class="hidden sm:inline font-normal text-slate-500">(413×531, 100KB)</span>
+            </button>
+            <button type="button" data-preset="custom" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50">
+              Custom Size
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Upload Dropzone (Shown when no image is loaded) -->
+        <div id="upload-view" class="p-6 sm:p-10">
+          <div id="dropzone" tabindex="0" role="button" aria-label="Upload image by clicking or dragging and dropping" class="group relative border-2 border-dashed border-slate-300 hover:border-indigo-500 focus:border-indigo-500 focus:outline-none rounded-2xl p-8 sm:p-14 text-center cursor-pointer transition-all bg-slate-50/50 hover:bg-indigo-50/30">
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            <div class="mx-auto w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">
+              Click to upload or drag & drop your photo
+            </h2>
+            <p class="text-sm text-slate-500 mb-5">
+              Supports JPG, PNG, and WebP • Instant on-device resizing
+            </p>
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold shadow-sm group-hover:bg-indigo-700 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Select Image File
+            </span>
+          </div>
+        </div>
+
+        <!-- Step 3: Active Workspace (Controls + Previews, shown after upload) -->
+        <div id="workspace-view" class="hidden">
+          <!-- Controls Bar -->
+          <div class="p-4 sm:p-6 border-b border-slate-100 bg-white">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4 items-end">
+              <!-- Width -->
+              <div>
+                <label for="input-width" class="block text-xs font-semibold text-slate-600 mb-1.5">Width (px)</label>
+                <input id="input-width" type="number" min="20" max="4000" value="150" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+              </div>
+              <!-- Height -->
+              <div>
+                <label for="input-height" class="block text-xs font-semibold text-slate-600 mb-1.5">Height (px)</label>
+                <input id="input-height" type="number" min="20" max="4000" value="200" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+              </div>
+              <!-- Max KB -->
+              <div>
+                <label for="input-max-kb" class="block text-xs font-semibold text-slate-600 mb-1.5">Max Size (KB)</label>
+                <input id="input-max-kb" type="number" min="5" max="5000" value="30" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+              </div>
+              <!-- Format -->
+              <div>
+                <label for="input-format" class="block text-xs font-semibold text-slate-600 mb-1.5">Output Format</label>
+                <select id="input-format" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                  <option value="image/jpeg">JPEG (.jpg)</option>
+                  <option value="image/png">PNG (.png)</option>
+                  <option value="image/webp">WebP (.webp)</option>
+                </select>
+              </div>
+              <!-- Reset Button -->
+              <div class="col-span-2 sm:col-span-4 lg:col-span-1">
+                <button id="reset-btn" type="button" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  Upload Another
+                </button>
+              </div>
+            </div>
+
+            <!-- Additional Options -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm text-slate-700">
+                <input id="input-white-bg" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <span>Add solid <strong>white background</strong> (recommended for PNG-to-JPG & signatures)</span>
+              </label>
+              <span id="compression-meta" class="text-xs font-medium text-slate-500">Ready</span>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Preview Area -->
+          <div class="p-4 sm:p-6 bg-slate-50/60">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              <!-- Original Preview Card -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Original Image</span>
+                  <span id="orig-size-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">-- KB</span>
+                </div>
+                <div class="flex-1 min-h-[220px] max-h-[340px] rounded-xl border border-slate-100 checkerboard flex items-center justify-center p-3 overflow-hidden">
+                  <img id="orig-preview-img" alt="Original uploaded preview" class="max-w-full max-h-[300px] object-contain rounded shadow-sm" />
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs text-slate-600 font-medium">
+                  <span id="orig-dims">Dimensions: -- × -- px</span>
+                  <span id="orig-type">Type: --</span>
+                </div>
+              </div>
+
+              <!-- Resized Result Preview Card -->
+              <div class="bg-white rounded-2xl border-2 border-indigo-200 p-4 flex flex-col shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Resized Result</span>
+                  <div class="flex items-center gap-2">
+                    <span id="saved-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Saved 0%</span>
+                    <span id="res-size-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">-- KB</span>
+                  </div>
+                </div>
+                <div class="flex-1 min-h-[220px] max-h-[340px] rounded-xl border border-slate-100 checkerboard flex items-center justify-center p-3 overflow-hidden">
+                  <img id="res-preview-img" alt="Resized output preview" class="max-w-full max-h-[300px] object-contain rounded shadow-sm" />
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs text-slate-600 font-medium">
+                  <span id="res-dims">Dimensions: -- × -- px</span>
+                  <span id="res-quality">Quality: --%</span>
+                </div>
+                <button id="download-btn" type="button" class="mt-4 w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-bold shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  Download Resized Image
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Placeholder Slot 1 (Below Tool) -->
+    <div class="w-full min-h-[90px] rounded-2xl border border-dashed border-slate-300 bg-slate-100/70 flex flex-col items-center justify-center text-slate-400 text-xs font-medium p-4 text-center">
+      <span>Ad Space — Google AdSense Responsive Unit (728×90 / Auto)</span>
+    </div>
+
+    <!-- How to Use in 3 Steps -->
+    <section id="how-to-use" class="scroll-mt-24 space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl font-extrabold text-slate-900">How to Resize Photos & Signatures in 3 Steps</h2>
+        <p class="mt-2 text-sm text-slate-600">No software installation, no account signup, and no waiting for server uploads.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-extrabold text-lg flex items-center justify-center mb-4">1</div>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Pick Your Exam Preset</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tap a one-click preset like <strong>Kerala PSC Photo</strong>, <strong>UPSC/SSC Signature</strong>, or <strong>Passport Photo</strong>—or enter custom pixel dimensions and KB limits.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-extrabold text-lg flex items-center justify-center mb-4">2</div>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Upload Your Image</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Select or drag-and-drop any JPG, PNG, or WebP file. Our browser engine immediately resizes and compresses it to fit at or below your target KB size.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-extrabold text-lg flex items-center justify-center mb-4">3</div>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Verify & Download</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Check the side-by-side preview to confirm clarity, exact pixel dimensions, and final KB size. Click <strong>Download Resized Image</strong> and upload directly to your portal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reference Table of Common Indian Exam Dimensions -->
+    <section id="presets-table" class="scroll-mt-24 space-y-5">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Common Indian Exam Photo & Signature Dimensions</h2>
+        <p class="mt-1 text-sm text-slate-600">Quick reference guide for major recruitment and entrance examination portals. Always verify the latest official notification before submitting.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-5">Exam / Portal</th>
+                <th class="py-3.5 px-5">Document Type</th>
+                <th class="py-3.5 px-5">Dimensions (W × H)</th>
+                <th class="py-3.5 px-5">Max File Size</th>
+                <th class="py-3.5 px-5">Format</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 px-5 font-semibold text-slate-900">Kerala PSC (Thulasi)</td>
+                <td class="py-3.5 px-5">Passport Photo</td>
+                <td class="py-3.5 px-5">150 × 200 px</td>
+                <td class="py-3.5 px-5">Max 30 KB</td>
+                <td class="py-3.5 px-5">JPG / JPEG</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 px-5 font-semibold text-slate-900">Kerala PSC (Thulasi)</td>
+                <td class="py-3.5 px-5">Signature</td>
+                <td class="py-3.5 px-5">150 × 100 px</td>
+                <td class="py-3.5 px-5">Max 30 KB</td>
+                <td class="py-3.5 px-5">JPG / JPEG</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 px-5 font-semibold text-slate-900">UPSC (Civil Services / NDA)</td>
+                <td class="py-3.5 px-5">Photograph</td>
+                <td class="py-3.5 px-5">350 × 450 px (min)</td>
+                <td class="py-3.5 px-5">20 KB – 300 KB (50 KB safe)</td>
+                <td class="py-3.5 px-5">JPG / JPEG</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 px-5 font-semibold text-slate-900">SSC (CGL / CHSL / MTS)</td>
+                <td class="py-3.5 px-5">Signature</td>
+                <td class="py-3.5 px-5">300 × 150 px</td>
+                <td class="py-3.5 px-5">10 KB – 20 KB</td>
+                <td class="py-3.5 px-5">JPG / JPEG</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 px-5 font-semibold text-slate-900">NEET / JEE Main</td>
+                <td class="py-3.5 px-5">Passport Photo</td>
+                <td class="py-3.5 px-5">350 × 450 px</td>
+                <td class="py-3.5 px-5">10 KB – 200 KB</td>
+                <td class="py-3.5 px-5">JPG / JPEG</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3.5 px-5 font-semibold text-slate-900">Indian Passport Seva</td>
+                <td class="py-3.5 px-5">Standard Photo (35×45mm)</td>
+                <td class="py-3.5 px-5">413 × 531 px</td>
+                <td class="py-3.5 px-5">Max 100 KB</td>
+                <td class="py-3.5 px-5">JPG / JPEG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Placeholder Slot 2 (Mid-Content) -->
+    <div class="w-full min-h-[100px] rounded-2xl border border-dashed border-slate-300 bg-slate-100/70 flex flex-col items-center justify-center text-slate-400 text-xs font-medium p-4 text-center">
+      <span>Ad Space — Google AdSense In-Article Unit</span>
+    </div>
+
+    <!-- Expandable FAQ Section -->
+    <section id="faq" class="scroll-mt-24 space-y-5">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
+        <p class="mt-1 text-sm text-slate-600">Everything you need to know about privacy, KB compression, and avoiding form rejections.</p>
+      </div>
+      <div class="max-w-3xl mx-auto space-y-3">
+        
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" open>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 text-sm sm:text-base">
+            <span>Are my photos and signatures uploaded to any server?</span>
+            <svg class="w-5 h-5 text-slate-400 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            No. QuickResize runs 100% locally inside your web browser using the HTML5 Canvas API. Your image files never leave your phone or computer, and you can even use this tool while disconnected from the internet once the page has loaded.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 text-sm sm:text-base">
+            <span>How does exact KB compression work?</span>
+            <svg class="w-5 h-5 text-slate-400 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            When you select JPEG or WebP format, QuickResize uses a smart binary-search compression loop directly in your browser. It automatically tests multiple quality levels in milliseconds to give you the sharpest possible image that stays strictly at or below your target KB limit.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 text-sm sm:text-base">
+            <span>Why is my PNG signature turning black when converted to JPG?</span>
+            <svg class="w-5 h-5 text-slate-400 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Transparent PNG images have no background color, which JPG does not support—so standard converters turn transparency black. QuickResize solves this automatically by keeping the <strong>"Add solid white background"</strong> option enabled by default.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 text-sm sm:text-base">
+            <span>What tips help prevent Kerala PSC or SSC photo rejection?</span>
+            <svg class="w-5 h-5 text-slate-400 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Use a recent photo taken against a light plain background with both ears clearly visible. For Kerala PSC, remember that your name and the date the photo was taken must be printed clearly at the bottom of the photo on a white strip. Always save as <strong>JPEG (.jpg)</strong> unless the portal specifically asks for PNG.
+          </p>
+        </details>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-md">
+        <div class="flex items-center gap-2 font-extrabold text-slate-900">
+          <span class="text-indigo-600">Quick</span>Resize
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          <strong>Privacy Policy Notice:</strong> All image resizing, format conversion, and KB compression happen exclusively on your own device via HTML5 Canvas. We do not collect, store, or transmit your photos or signatures to any external server.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+        <a href="#resizer-tool" class="hover:text-indigo-600 transition-colors">Privacy Policy</a>
+        <a href="#resizer-tool" class="hover:text-indigo-600 transition-colors">Terms of Use</a>
+        <a href="mailto:hello@example.com" class="hover:text-indigo-600 transition-colors">Contact</a>
+        <a href="#resizer-tool" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          Support this free tool
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-slate-100 py-4 text-center text-xs text-slate-400">
+      © <span id="current-year"></span> QuickResize. Free browser-based utility.
+    </div>
+  </footer>
+
+  <!-- Client-Side Image Resizer & Exact-KB Compression Engine -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Indian Exam Presets Configuration
+      const PRESETS = {
+        'kerala-psc-photo': {
+          label: 'Kerala PSC Photo (150×200 px, ≤ 30 KB)',
+          width: 150,
+          height: 200,
+          maxKB: 30,
+          format: 'image/jpeg',
+          fileNameSuffix: 'kerala-psc-photo'
+        },
+        'kerala-psc-sign': {
+          label: 'Kerala PSC Signature (150×100 px, ≤ 30 KB)',
+          width: 150,
+          height: 100,
+          maxKB: 30,
+          format: 'image/jpeg',
+          fileNameSuffix: 'kerala-psc-signature'
+        },
+        'upsc-ssc-photo': {
+          label: 'UPSC / SSC Photo (350×450 px, ≤ 50 KB)',
+          width: 350,
+          height: 450,
+          maxKB: 50,
+          format: 'image/jpeg',
+          fileNameSuffix: 'upsc-ssc-photo'
+        },
+        'upsc-ssc-sign': {
+          label: 'UPSC / SSC Signature (300×150 px, ≤ 20 KB)',
+          width: 300,
+          height: 150,
+          maxKB: 20,
+          format: 'image/jpeg',
+          fileNameSuffix: 'upsc-ssc-signature'
+        },
+        'passport-photo': {
+          label: 'Passport Photo (413×531 px, ≤ 100 KB)',
+          width: 413,
+          height: 531,
+          maxKB: 100,
+          format: 'image/jpeg',
+          fileNameSuffix: 'passport-photo'
+        },
+        'custom': {
+          label: 'Custom Size (User Defined)',
+          width: null,
+          height: null,
+          maxKB: null,
+          format: null,
+          fileNameSuffix: 'resized'
+        }
+      };
+
+      // Application State
+      const state = {
+        activePreset: 'kerala-psc-photo',
+        originalFile: null,
+        originalImage: null,
+        originalObjectUrl: null,
+        resizedBlob: null,
+        resizedObjectUrl: null,
+        baseName: 'image'
+      };
+
+      // DOM Elements
+      const el = {
+        statusBanner: document.getElementById('status-banner'),
+        statusText: document.getElementById('status-text'),
+        statusClose: document.getElementById('status-close'),
+        presetButtons: document.querySelectorAll('.preset-btn'),
+        activePresetLabel: document.getElementById('active-preset-label'),
+        uploadView: document.getElementById('upload-view'),
+        workspaceView: document.getElementById('workspace-view'),
+        dropzone: document.getElementById('dropzone'),
+        fileInput: document.getElementById('file-input'),
+        inputWidth: document.getElementById('input-width'),
+        inputHeight: document.getElementById('input-height'),
+        inputMaxKB: document.getElementById('input-max-kb'),
+        inputFormat: document.getElementById('input-format'),
+        inputWhiteBg: document.getElementById('input-white-bg'),
+        resetBtn: document.getElementById('reset-btn'),
+        origPreviewImg: document.getElementById('orig-preview-img'),
+        origSizeBadge: document.getElementById('orig-size-badge'),
+        origDims: document.getElementById('orig-dims'),
+        origType: document.getElementById('orig-type'),
+        resPreviewImg: document.getElementById('res-preview-img'),
+        resSizeBadge: document.getElementById('res-size-badge'),
+        savedBadge: document.getElementById('saved-badge'),
+        resDims: document.getElementById('res-dims'),
+        resQuality: document.getElementById('res-quality'),
+        compressionMeta: document.getElementById('compression-meta'),
+        downloadBtn: document.getElementById('download-btn'),
+        currentYear: document.getElementById('current-year')
+      };
+
+      // Set footer year
+      el.currentYear.textContent = new Date().getFullYear();
+
+      // Show inline notification banner instead of alert()
+      function showBanner(message, type = 'error') {
+        el.statusText.textContent = message;
+        el.statusBanner.className = 'max-w-4xl mx-auto rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3';
+        if (type === 'error') {
+          el.statusBanner.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+        } else if (type === 'warning') {
+          el.statusBanner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        } else {
+          el.statusBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        }
+        el.statusBanner.classList.remove('hidden');
+      }
+
+      function hideBanner() {
+        el.statusBanner.classList.add('hidden');
+      }
+
+      el.statusClose.addEventListener('click', hideBanner);
+
+      // Format bytes into readable KB string
+      function formatKB(bytes) {
+        return (bytes / 1024).toFixed(1) + ' KB';
+      }
+
+      // Highlight selected preset button
+      function updatePresetUI(presetKey) {
+        state.activePreset = presetKey;
+        const preset = PRESETS[presetKey];
+        el.activePresetLabel.textContent = 'Active: ' + preset.label;
+
+        el.presetButtons.forEach((btn) => {
+          const isSelected = btn.dataset.preset === presetKey;
+          if (isSelected) {
+            btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm';
+          } else {
+            btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50';
+          }
+        });
+
+        if (preset.width && preset.height && preset.maxKB) {
+          el.inputWidth.value = preset.width;
+          el.inputHeight.value = preset.height;
+          el.inputMaxKB.value = preset.maxKB;
+          el.inputFormat.value = preset.format;
+        }
+
+        if (state.originalImage) {
+          processImage();
+        }
+      }
+
+      // Convert canvas to Blob via Promise
+      function canvasToBlob(canvas, mimeType, quality) {
+        return new Promise((resolve) => {
+          canvas.toBlob((blob) => resolve(blob), mimeType, quality);
+        });
+      }
+
+      // Handle uploaded File
+      function handleFile(file) {
+        hideBanner();
+        if (!file) return;
+
+        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!validTypes.includes(file.type)) {
+          showBanner('Please upload a valid JPG, PNG, or WebP image file.', 'error');
+          return;
+        }
+
+        // Clean up previous object URLs
+        if (state.originalObjectUrl) {
+          URL.revokeObjectURL(state.originalObjectUrl);
+        }
+
+        state.originalFile = file;
+        state.baseName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9-_]/g, '_') || 'image';
+
+        const objectUrl = URL.createObjectURL(file);
+        state.originalObjectUrl = objectUrl;
+
+        const img = new Image();
+        img.onload = function () {
+          state.originalImage = img;
+
+          // Update Original Preview UI
+          el.origPreviewImg.src = objectUrl;
+          el.origSizeBadge.textContent = formatKB(file.size);
+          el.origDims.textContent = `Dimensions: ${img.naturalWidth} × ${img.naturalHeight} px`;
+          el.origType.textContent = `Type: ${file.type.replace('image/', '').toUpperCase()}`;
+
+          // Switch views
+          el.uploadView.classList.add('hidden');
+          el.workspaceView.classList.remove('hidden');
+
+          // Run compression
+          processImage();
+        };
+        img.onerror = function () {
+          showBanner('Could not load this image. Please try another file.', 'error');
+        };
+        img.src = objectUrl;
+      }
+
+      // Main Canvas Resize + Binary-Search Exact KB Compression Loop
+      async function processImage() {
+        if (!state.originalImage) return;
+        hideBanner();
+
+        const targetWidth = Math.max(20, Math.min(4000, parseInt(el.inputWidth.value, 10) || 150));
+        const targetHeight = Math.max(20, Math.min(4000, parseInt(el.inputHeight.value, 10) || 200));
+        const maxKB = Math.max(5, Math.min(5000, parseFloat(el.inputMaxKB.value) || 30));
+        const maxBytes = maxKB * 1024;
+        const mimeType = el.inputFormat.value;
+        const useWhiteBg = el.inputWhiteBg.checked;
+
+        el.compressionMeta.textContent = 'Compressing on device...';
+
+        // Draw resized image to offscreen canvas
+        const canvas = document.createElement('canvas');
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        const ctx = canvas.getContext('2d');
+
+        // Fill solid white background if checked or converting to JPEG
+        if (useWhiteBg || mimeType === 'image/jpeg') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, targetWidth, targetHeight);
+        }
+
+        // High quality smoothing
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(state.originalImage, 0, 0, targetWidth, targetHeight);
+
+        let bestBlob = null;
+        let usedQuality = 1.0;
+
+        if (mimeType === 'image/png') {
+          // PNG is lossless, quality parameter does not compress it
+          bestBlob = await canvasToBlob(canvas, mimeType);
+          if (bestBlob && bestBlob.size > maxBytes) {
+            showBanner(
+              `PNG files are lossless and this image is ${formatKB(bestBlob.size)} (above ${maxKB} KB). Switch Output Format to JPEG for exact KB compression.`,
+              'warning'
+            );
+          }
+        } else {
+          // Check highest quality first (0.95)
+          const highBlob = await canvasToBlob(canvas, mimeType, 0.95);
+          if (highBlob && highBlob.size <= maxBytes) {
+            bestBlob = highBlob;
+            usedQuality = 0.95;
+          } else {
+            // Binary search for highest quality that fits at or below maxBytes
+            let minQ = 0.05;
+            let maxQ = 0.95;
+            let closestUnderBlob = null;
+            let closestUnderQ = minQ;
+
+            for (let i = 0; i < 10; i++) {
+              const midQ = (minQ + maxQ) / 2;
+              const blob = await canvasToBlob(canvas, mimeType, midQ);
+              if (!blob) break;
+
+              if (blob.size <= maxBytes) {
+                closestUnderBlob = blob;
+                closestUnderQ = midQ;
+                minQ = midQ; // Try higher quality while staying under limit
+              } else {
+                maxQ = midQ; // Reduce quality to shrink size
+              }
+            }
+
+            if (closestUnderBlob) {
+              bestBlob = closestUnderBlob;
+              usedQuality = closestUnderQ;
+            } else {
+              // Fallback to minimum quality if image is still slightly over
+              bestBlob = await canvasToBlob(canvas, mimeType, 0.05);
+              usedQuality = 0.05;
+              showBanner(
+                `Reached lowest quality (${formatKB(bestBlob.size)}). Try slightly smaller pixel dimensions to get under ${maxKB} KB.`,
+                'warning'
+              );
+            }
+          }
+        }
+
+        if (!bestBlob) {
+          showBanner('Compression failed in this browser. Please try again.', 'error');
+          return;
+        }
+
+        // Update state and result preview
+        if (state.resizedObjectUrl) {
+          URL.revokeObjectURL(state.resizedObjectUrl);
+        }
+        state.resizedBlob = bestBlob;
+        state.resizedObjectUrl = URL.createObjectURL(bestBlob);
+
+        el.resPreviewImg.src = state.resizedObjectUrl;
+        el.resSizeBadge.textContent = formatKB(bestBlob.size);
+        el.resDims.textContent = `Dimensions: ${targetWidth} × ${targetHeight} px`;
+        el.resQuality.textContent = mimeType === 'image/png' ? 'Lossless PNG' : `Quality: ${Math.round(usedQuality * 100)}%`;
+        el.compressionMeta.textContent = `Target: ≤ ${maxKB} KB • Actual: ${formatKB(bestBlob.size)}`;
+
+        // Calculate Saved Percentage
+        const origSize = state.originalFile.size;
+        if (origSize > 0 && bestBlob.size < origSize) {
+          const pct = Math.round(((origSize - bestBlob.size) / origSize) * 100);
+          el.savedBadge.textContent = `Saved ${pct}%`;
+          el.savedBadge.classList.remove('hidden');
+        } else {
+          el.savedBadge.classList.add('hidden');
+        }
+      }
+
+      // Event Listeners: Presets
+      el.presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => updatePresetUI(btn.dataset.preset));
+      });
+
+      // Event Listeners: File Input & Dropzone
+      el.dropzone.addEventListener('click', () => el.fileInput.click());
+      el.dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+
+      el.fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        el.dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.add('border-indigo-600', 'bg-indigo-50/60');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        el.dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.remove('border-indigo-600', 'bg-indigo-50/60');
+        });
+      });
+
+      el.dropzone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        if (dt && dt.files && dt.files[0]) {
+          handleFile(dt.files[0]);
+        }
+      });
+
+      // Event Listeners: Manual Controls (switch preset highlight to Custom if dimensions change)
+      [el.inputWidth, el.inputHeight, el.inputMaxKB].forEach((input) => {
+        input.addEventListener('input', () => {
+          if (state.activePreset !== 'custom') {
+            state.activePreset = 'custom';
+            el.activePresetLabel.textContent = 'Active: ' + PRESETS.custom.label;
+            el.presetButtons.forEach((btn) => {
+              btn.className = btn.dataset.preset === 'custom'
+                ? 'preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50';
+            });
+          }
+          processImage();
+        });
+      });
+
+      el.inputFormat.addEventListener('change', processImage);
+      el.inputWhiteBg.addEventListener('change', processImage);
+
+      // Reset Button
+      el.resetBtn.addEventListener('click', () => {
+        hideBanner();
+        if (state.originalObjectUrl) URL.revokeObjectURL(state.originalObjectUrl);
+        if (state.resizedObjectUrl) URL.revokeObjectURL(state.resizedObjectUrl);
+        state.originalFile = null;
+        state.originalImage = null;
+        state.resizedBlob = null;
+        el.fileInput.value = '';
+        el.workspaceView.classList.add('hidden');
+        el.uploadView.classList.remove('hidden');
+      });
+
+      // Download Button
+      el.downloadBtn.addEventListener('click', () => {
+        if (!state.resizedBlob || !state.resizedObjectUrl) return;
+        const mimeType = el.inputFormat.value;
+        const ext = mimeType === 'image/png' ? 'png' : mimeType === 'image/webp' ? 'webp' : 'jpg';
+        const suffix = PRESETS[state.activePreset]?.fileNameSuffix || 'resized';
+        const fileName = `${state.baseName}-${suffix}.${ext}`;
+
+        const a = document.createElement('a');
+        a.href = state.resizedObjectUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    })();
+  </script>
+</body>
+</html>
+```
